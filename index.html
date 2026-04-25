@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comptoir Dary Équipement – Électroménager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--rose:#E0187A;--rose-light:#f5429b;--rose-pale:#fce4f1;--noir:#1a1a1a;--gris:#555;--fond:#fdf5f9;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;background:var(--fond);color:var(--noir);overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:2px solid var(--rose-pale);box-shadow:0 2px 20px rgba(224,24,122,0.08);}
+nav .logo-text{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:var(--noir);letter-spacing:1px;line-height:1.2;}
+nav .logo-text span{color:var(--rose);}
+nav .nav-links{display:flex;gap:28px;align-items:center;}
+nav .nav-links a{text-decoration:none;font-size:0.88rem;font-weight:700;color:var(--noir);transition:color 0.2s;}
+nav .nav-links a:hover{color:var(--rose);}
+nav .cta-nav{background:var(--rose);color:white!important;padding:9px 22px;border-radius:50px;}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 5% 60px;background:linear-gradient(135deg,#fff 0%,#fce4f1 50%,#fff 100%);position:relative;overflow:hidden;}
+.hero-text{animation:fadeUp 0.9s ease both;}
+.hero-badge{display:inline-block;background:var(--rose-pale);color:var(--rose);font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:20px;border:1px solid rgba(224,24,122,0.2);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);font-weight:900;line-height:1.1;color:var(--noir);margin-bottom:16px;}
+.hero h1 em{color:var(--rose);font-style:normal;}
+.hero-ar{font-family:'Tajawal',sans-serif;font-size:clamp(1.2rem,2vw,1.7rem);font-weight:700;color:var(--gris);margin-bottom:22px;direction:rtl;}
+.hero p{font-size:1rem;color:var(--gris);line-height:1.7;max-width:440px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--rose);color:white;padding:14px 32px;border-radius:50px;font-weight:700;font-size:0.95rem;text-decoration:none;display:inline-block;transition:all 0.25s;box-shadow:0 6px 24px rgba(224,24,122,0.3);}
+.btn-secondary{border:2px solid var(--rose);color:var(--rose);padding:13px 30px;border-radius:50px;font-weight:700;font-size:0.95rem;text-decoration:none;display:inline-block;transition:all 0.25s;}
+.btn-secondary:hover{background:var(--rose);color:white;}
+.hero-visual{display:flex;justify-content:center;align-items:center;}
+.hero-visual .logo-big{width:min(380px,90%);filter:drop-shadow(0 20px 50px rgba(224,24,122,0.2));animation:float 4s ease-in-out infinite;}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--rose);padding:40px 5%;}
+.stat-item{text-align:center;padding:20px;border-right:1px solid rgba(255,255,255,0.2);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:white;}
+.stat-label{font-size:0.82rem;color:rgba(255,255,255,0.85);margin-top:4px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.stat-ar{font-family:'Tajawal',sans-serif;font-size:0.8rem;color:rgba(255,255,255,0.7);direction:rtl;}
+.section-header{text-align:center;margin-bottom:52px;}
+.section-header .tag{display:inline-block;background:var(--rose-pale);color:var(--rose);font-size:0.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:14px;}
+.section-header h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:var(--noir);line-height:1.2;}
+.section-header h2 span{color:var(--rose);}
+.section-header .ar{font-family:'Tajawal',sans-serif;font-size:1.1rem;color:var(--gris);margin-top:8px;direction:rtl;}
+.divider{width:60px;height:3px;background:var(--rose);border-radius:2px;margin:16px auto 0;}
+.products{padding:80px 5%;background:white;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;}
+.product-card{background:var(--fond);border-radius:20px;padding:36px 20px 28px;text-align:center;border:1px solid rgba(224,24,122,0.08);transition:all 0.3s;position:relative;overflow:hidden;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(224,24,122,0.12);}
+.product-icon{font-size:2.8rem;margin-bottom:14px;}
+.product-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--noir);margin-bottom:5px;}
+.product-ar{font-family:'Tajawal',sans-serif;font-size:0.88rem;color:var(--rose);font-weight:700;direction:rtl;}
+.why{padding:80px 5%;background:var(--fond);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;}
+.why-card{background:white;border-radius:20px;padding:36px 28px;border:1px solid rgba(224,24,122,0.06);transition:all 0.3s;}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(224,24,122,0.1);}
+.why-icon{width:56px;height:56px;background:var(--rose-pale);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:18px;}
+.why-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:6px;color:var(--noir);}
+.why-card .ar{font-family:'Tajawal',sans-serif;font-size:0.9rem;color:var(--rose);font-weight:700;direction:rtl;display:block;margin-bottom:10px;}
+.why-card p{font-size:0.88rem;color:var(--gris);line-height:1.6;}
+.cta-band{padding:80px 5%;background:linear-gradient(135deg,var(--rose) 0%,#c4006a 100%);text-align:center;}
+.cta-band h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:900;color:white;margin-bottom:10px;}
+.cta-band .ar{font-family:'Tajawal',sans-serif;font-size:1.3rem;color:rgba(255,255,255,0.88);direction:rtl;margin-bottom:18px;}
+.cta-band p{color:rgba(255,255,255,0.85);font-size:1rem;margin-bottom:36px;}
+.btn-white{background:white;color:var(--rose);padding:14px 38px;border-radius:50px;font-weight:700;font-size:0.95rem;text-decoration:none;display:inline-block;}
+.contact{padding:80px 5%;background:white;}
+.contact-inner{max-width:700px;margin:0 auto;background:var(--fond);border-radius:28px;padding:52px 48px;border:1px solid rgba(224,24,122,0.1);text-align:center;}
+.contact-icons{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:32px;}
+.contact-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.contact-item .icon-wrap{width:56px;height:56px;background:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:white;}
+.contact-item span{font-size:0.82rem;font-weight:700;color:var(--gris);}
+.contact-item .ar{font-family:'Tajawal',sans-serif;font-size:0.8rem;color:var(--rose);direction:rtl;}
+footer{background:var(--noir);color:rgba(255,255,255,0.6);text-align:center;padding:28px 5%;font-size:0.82rem;}
+footer .brand{font-family:'Playfair Display',serif;font-size:1.1rem;color:white;font-weight:900;display:block;margin-bottom:6px;}
+footer .brand span{color:var(--rose);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:768px){.hero{grid-template-columns:1fr;text-align:center;padding:100px 5% 50px;}.hero p{margin:0 auto 36px;}.hero-btns{justify-content:center;}.hero-visual{margin-top:40px;}.stats{grid-template-columns:1fr;}.stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,0.2);}.stat-item:last-child{border-bottom:none;}nav .nav-links{display:none;}.contact-inner{padding:36px 24px;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo-text">COMPTOIR<br><span>DARY</span> ÉQUIPEMENT</div>
+  <div class="nav-links">
+    <a href="#produits">Produits</a>
+    <a href="#pourquoi">Pourquoi nous</a>
+    <a href="#contact" class="cta-nav">Nous contacter</a>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">✦ Électroménager &amp; Équipement</div>
+    <h1>Votre maison mérite le<br><em>meilleur équipement</em></h1>
+    <div class="hero-ar">بيتك يستحق أفضل تجهيز</div>
+    <p>Comptoir Dary Équipement vous propose une large gamme d'appareils électroménagers de qualité. Qualité, prix et service irréprochable.</p>
+    <div class="hero-btns">
+      <a href="#produits" class="btn-primary">Découvrir nos produits</a>
+      <a href="#contact" class="btn-secondary">Nous contacter</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="logo.png" alt="Comptoir Dary Équipement" class="logo-big"/>
+  </div>
+</section>
+<div class="stats">
+  <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Produits disponibles</div><div class="stat-ar">منتج متوفر</div></div>
+  <div class="stat-item"><div class="stat-num">★ 5</div><div class="stat-label">Service client</div><div class="stat-ar">خدمة العملاء</div></div>
+  <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Satisfaction garantie</div><div class="stat-ar">رضا مضمون</div></div>
+</div>
+<section class="products" id="produits">
+  <div class="section-header reveal">
+    <div class="tag">Notre gamme</div>
+    <h2>Tous vos appareils <span>au même endroit</span></h2>
+    <div class="ar">جميع أجهزتك في مكان واحد</div>
+    <div class="divider"></div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal"><div class="product-icon">🧊</div><div class="product-name">Réfrigérateurs & Congélateurs</div><div class="product-ar">ثلاجات ومجمدات</div></div>
+    <div class="product-card reveal"><div class="product-icon">🫧</div><div class="product-name">Machines à laver</div><div class="product-ar">غسالات الملابس</div></div>
+    <div class="product-card reveal"><div class="product-icon">📺</div><div class="product-name">TV & Hi-Fi</div><div class="product-ar">تلفزيونات وأنظمة صوت</div></div>
+    <div class="product-card reveal"><div class="product-icon">❄️</div><div class="product-name">Climatiseurs</div><div class="product-ar">مكيفات الهواء</div></div>
+    <div class="product-card reveal"><div class="product-icon">🍳</div><div class="product-name">Cuisinières & Fours</div><div class="product-ar">طباخات وأفران</div></div>
+    <div class="product-card reveal"><div class="product-icon">☕</div><div class="product-name">Petit Électroménager</div><div class="product-ar">أجهزة كهرومنزلية صغيرة</div></div>
+  </div>
+</section>
+<section class="why" id="pourquoi">
+  <div class="section-header reveal">
+    <div class="tag">Nos engagements</div>
+    <h2>Pourquoi choisir <span>Comptoir Dary</span> ?</h2>
+    <div class="ar">لماذا تختار كومبتوار داري؟</div>
+    <div class="divider"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><div class="why-icon">🏆</div><h3>Produits de qualité</h3><span class="ar">منتجات ذات جودة عالية</span><p>Nous sélectionnons rigoureusement chaque appareil pour vous garantir durabilité et performance.</p></div>
+    <div class="why-card reveal"><div class="why-icon">💰</div><h3>Prix compétitifs</h3><span class="ar">أسعار تنافسية</span><p>Le meilleur rapport qualité-prix du marché, sans compromis sur la qualité.</p></div>
+    <div class="why-card reveal"><div class="why-icon">🚚</div><h3>Livraison rapide</h3><span class="ar">توصيل سريع</span><p>Votre commande livrée chez vous dans les meilleurs délais, partout.</p></div>
+    <div class="why-card reveal"><div class="why-icon">🛠️</div><h3>Service après-vente</h3><span class="ar">خدمة ما بعد البيع</span><p>Notre équipe reste disponible pour vous accompagner après chaque achat.</p></div>
+  </div>
+</section>
+<section class="cta-band">
+  <h2>Prêt à équiper votre maison ?</h2>
+  <div class="ar">هل أنت مستعد لتجهيز بيتك؟</div>
+  <p>Visitez-nous ou contactez-nous dès maintenant.</p>
+  <a href="#contact" class="btn-white">Contactez-nous maintenant →</a>
+</section>
+<section class="contact" id="contact">
+  <div class="section-header reveal">
+    <div class="tag">Contact</div>
+    <h2>Venez nous <span>rendre visite</span></h2>
+    <div class="ar">تفضل بزيارتنا</div>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-inner reveal">
+    <p style="color
